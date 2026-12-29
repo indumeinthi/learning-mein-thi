@@ -1,0 +1,26 @@
+# JavaScript / TypeScript
+node_modules/
+dist/
+coverage/
+.vite/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Rust
+target/
+
+# C / C++
+build/
+
+# OS
+.DS_Store
+Thumbs.db
