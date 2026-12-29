@@ -2,3 +2,4 @@ I am building a personal, long-term engineering learning lab at `~/learn`, organ
 
 My recommendation: keep the canonical fonts under shared/ now. Once you have several React/Next.js applications, create a reusable local package such as @learn/assets, managed through pnpm workspaces.
 
+Yes, Iosevka fonts allow free distribution under the SIL Open Font License 1.1.
