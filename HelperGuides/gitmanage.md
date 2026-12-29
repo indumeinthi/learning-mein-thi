@@ -116,3 +116,66 @@ git log --oneline --graph --decorate --all
 ```
 
 My recommendation: use Conventional Commits consistently throughout `~/learn`. It will make your history readable, searchable and useful as your collection grows.
+
+---
+```bash
+# See what changed in context.md
+git diff HelperGuides/context.md
+```
+Check before going public
+A public push publishes your whole history, not just the current files.
+```bash
+# Every file ever committed: look for .env, keys, node_modules
+git log --all --name-only --format= | sort -u
+
+# Names and emails that will be visible on your commits
+git log --format='%an <%ae>' | sort -u
+```
+
+create repo using gh & push
+```bash
+gh auth status   # if not logged in: gh auth login
+
+gh repo create learning-mein-thi --public --source=. --remote=origin --push
+```
+Change messages:
+|Situation|Command|
+|---|---|
+|Latest commit|`git commit --amend`|
+|Older commit|`git rebase -i <hash>~1`|
+|The very first commit|`git rebase -i --root`|
+
+```
+OR check where is:
+```bash
+git status
+git log --oneline --decorate -5
+```
+more command
+```
+git diff HelperGuides/gitmanage.md
+git add HelperGuides/gitmanage.md
+git commit -m "docs(helper-guides): fix Iosevka license name"
+```
+
+Make a safety backup
+```bash
+git branch backup/before-reword
+```
+This creates a label pointing at your current commit, without switching to it. The old commits stay reachable through it.
+
+Start the rebase
+```bash
+git rebase -i 2997316~1
+```
+
+Verify and clean up
+```bash
+git log --oneline -5
+git diff backup/before-reword HEAD
+git branch -D backup/before-reword
+```
+
+If something goes wrong
+`git rebase --abort` cancels a rebase that's still in progress.
+`git reset --keep backup/before-reword` returns to the backup after a finished rebase. `--keep` refuses to overwrite uncommitted changes.
