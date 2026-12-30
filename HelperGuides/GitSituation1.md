@@ -39,3 +39,37 @@ The key concept:
 - One commit can contain multiple files.
 - You decide which staged changes belong together.
 For your learning lab, use one commit per meaningful change, not necessarily one commit per file.
+
+Use `git log` inside the repository.
+**1. See commit history with dates**
+```bash
+git log --date=short --pretty=format:"%h | %ad | %s"
+```
+Example:
+```plaintext
+a82f31c | 2026-12-30 | feat(react-router): implement nested routing
+b71d2e1 | 2026-12-29 | build(react-router): configure Tailwind CSS
+c91a4f2 | 2026-12-28 | docs(learn): add development reference guides
+```
+**2. See detailed commit dates**
+```bash
+git log --pretty=fuller
+```
+Shows:
+- Author
+- AuthorDate
+- Commit
+- CommitDate
+**3. See only the latest 10 commits**
+```bash
+git log -10 --date=local --pretty=format:"%h | %ad | %s"
+```
+**4. See commits within a date range**
+```bash
+git log --since="2026-12-01" --until="2026-12-30"
+```
+**5. See a graphical commit history with dates**
+```bash
+git log --all --graph --decorate --date=short --pretty=format:"%h | %ad | %d %s"
+```
+My recommendation: use option 1 for everyday inspection and option 5 when studying a repository's development history.
